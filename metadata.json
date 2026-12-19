@@ -1,0 +1,7 @@
+{
+  "name": "AgroDost - Smart Agriculture & Farmer Advisory Platform",
+  "description": "Comprehensive agricultural advisory, soils & crops guide, calculators, live mandi prices, workable leaf scanner, weather sharing, cold storage inquiries, and farm ledger.",
+  "requestFramePermissions": ["camera", "geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

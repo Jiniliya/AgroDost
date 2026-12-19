@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* AgroDost 2.0 Brand Palette (PDF Visual Design System) */
+  --color-agro-forest: #123D2A;
+  --color-agro-forest-light: #1A5239;
+  --color-agro-green: #176B45;
+  --color-agro-green-dark: #115335;
+  --color-agro-leaf: #66B84A;
+  --color-agro-lime: #B5D957;
+  --color-agro-sage: #E6F0DF;
+  --color-agro-cream: #F7F8EF;
+  --color-agro-canvas: #F7F8EF;
+  --color-agro-surface: #FFFFFF;
+  --color-agro-ink: #202820;
+  --color-agro-muted: #778477;
+  --color-agro-border: #E5EAE2;
+
+  /* Supporting Semantic Accents */
+  --color-agro-sun: #FFD166;
+  --color-agro-sky: #78C8E8;
+  --color-agro-market: #F28C38;
+  --color-agro-lavender: #F3F0FF;
+  --color-agro-lavender-ink: #5B3CC4;
+}
+
+:root {
+  --agro-forest: #123D2A;
+  --agro-primary: #176B45;
+  --agro-primary-hover: #115335;
+  --agro-leaf: #66B84A;
+  --agro-lime: #B5D957;
+  --agro-sage: #E6F0DF;
+  --agro-cream: #F7F8EF;
+  --agro-canvas: #F7F8EF;
+  --agro-surface: #FFFFFF;
+  --agro-ink: #202820;
+  --agro-muted: #778477;
+  --agro-border: #E5EAE2;
+  --agro-sun: #FFD166;
+  --agro-sky: #78C8E8;
+  --agro-market: #F28C38;
+  --agro-lavender: #F3F0FF;
+  --agro-radius-card: 20px;
+  --agro-radius-control: 12px;
+  --agro-shadow-card: 0 2px 10px rgba(18, 61, 42, 0.04), 0 1px 3px rgba(18, 61, 42, 0.03);
+  --agro-shadow-hover: 0 10px 24px rgba(18, 61, 42, 0.08), 0 2px 6px rgba(18, 61, 42, 0.04);
+}
+
+/* Universal Cross-Device & Cross-OS Normalization */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  background-color: var(--agro-canvas);
+  color: var(--agro-ink);
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* Prevent iOS Safari 16px auto-zoom glitch on input focus for mobile devices */
+@media screen and (max-width: 640px) {
+  input[type="text"],
+  input[type="password"],
+  input[type="number"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="search"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Touch Device Friendly Interactions & Focus Accessibility */
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #176B45;
+  outline-offset: 2px;
+}
+
+/* Momentum scrolling for iOS WebKit */
+.overflow-y-auto,
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Reusable AgroDost 2.0 Surfaces & Controls */
+.agro-card {
+  background-color: var(--agro-surface);
+  border: 1px solid var(--agro-border);
+  border-radius: var(--agro-radius-card);
+  box-shadow: var(--agro-shadow-card);
+}
+
+.agro-card-interactive {
+  background-color: var(--agro-surface);
+  border: 1px solid var(--agro-border);
+  border-radius: var(--agro-radius-card);
+  box-shadow: var(--agro-shadow-card);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.agro-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--agro-shadow-hover);
+  border-color: #C7D8C2;
+}
+
+.agro-input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--agro-radius-control);
+  border: 1px solid var(--agro-border);
+  background-color: #FFFFFF;
+  color: var(--agro-ink);
+  font-size: 0.875rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.agro-input:focus {
+  border-color: #176B45;
+  box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.12);
+  outline: none;
+}
+
+.agro-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--agro-radius-control);
+  background-color: #176B45;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: background-color 150ms ease, transform 120ms ease;
+  cursor: pointer;
+}
+
+.agro-btn-primary:hover {
+  background-color: #115335;
+}
+
+.agro-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--agro-radius-control);
+  background-color: #E6F0DF;
+  color: #123D2A;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: background-color 150ms ease;
+  cursor: pointer;
+}
+
+.agro-btn-secondary:hover {
+  background-color: #D7E7CD;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Cross-Platform Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(18, 61, 42, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 61, 42, 0.42);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(18, 61, 42, 0.22) transparent;
+}

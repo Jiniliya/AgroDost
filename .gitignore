@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build files
+build/
+dist/
+dev-dist/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local files
+.DS_Store
+*.log
+.vscode/
+.git/
+
+# Editor and temporary files
+*.code-search
+.aistudio/

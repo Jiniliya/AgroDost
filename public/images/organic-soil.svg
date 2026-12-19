@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="orgBg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#123D2A"/>
+      <stop offset="55%" stop-color="#1E5F3D"/>
+      <stop offset="100%" stop-color="#3A6B35"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="360" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B3423"/>
+      <stop offset="100%" stop-color="#2D1E13"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#orgBg)"/>
+  <circle cx="640" cy="130" r="110" fill="#B5D957" fill-opacity="0.18"/>
+  <path d="M0 390C210 345 430 355 800 410V600H0V390Z" fill="url(#soil)"/>
+  <path d="M0 450C240 415 480 430 800 475" stroke="#7A573B" stroke-opacity="0.45" stroke-width="3"/>
+  <!-- Fresh Sprout Leaves -->
+  <path d="M400 430V270" stroke="#B5D957" stroke-width="8" stroke-linecap="round"/>
+  <path d="M400 320C340 290 305 240 312 185C368 188 408 232 400 320Z" fill="#66B84A"/>
+  <path d="M400 295C462 260 502 212 496 155C438 160 398 206 400 295Z" fill="#B5D957"/>
+  <path d="M225 435V345" stroke="#66B84A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M225 365C185 342 164 306 168 272C206 276 232 308 225 365Z" fill="#66B84A" fill-opacity="0.82"/>
+  <path d="M585 450V358" stroke="#66B84A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M585 382C626 356 648 320 644 282C604 288 578 320 585 382Z" fill="#B5D957" fill-opacity="0.82"/>
+</svg>

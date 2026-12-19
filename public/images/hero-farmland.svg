@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D2F20"/>
+      <stop offset="48%" stop-color="#175A3C"/>
+      <stop offset="100%" stop-color="#2D7E4E"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="78%" cy="26%" r="36%">
+      <stop offset="0%" stop-color="#FFD166" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#B5D957" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#176B45" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="260" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E6B47"/>
+      <stop offset="100%" stop-color="#123D2A"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="340" x2="1200" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3F9142"/>
+      <stop offset="55%" stop-color="#227042"/>
+      <stop offset="100%" stop-color="#14432D"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="430" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#66B84A"/>
+      <stop offset="60%" stop-color="#1D6740"/>
+      <stop offset="100%" stop-color="#0E3021"/>
+    </linearGradient>
+    <linearGradient id="goldenPatch" x1="650" y1="420" x2="1180" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B5D957" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#66B84A" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect width="1200" height="675" fill="url(#sunGlow)"/>
+  <circle cx="935" cy="175" r="52" fill="#FFE394" fill-opacity="0.92"/>
+  <circle cx="935" cy="175" r="88" fill="#FFD166" fill-opacity="0.22"/>
+  <!-- Soft morning clouds -->
+  <path d="M180 140C180 124 195 112 214 112C225 94 248 86 270 94C284 82 310 84 322 100C342 100 356 114 356 130C356 146 342 158 322 158H206C191 158 180 150 180 140Z" fill="#E6F0DF" fill-opacity="0.14"/>
+  <path d="M640 120C640 108 652 98 668 98C678 84 698 78 716 86C730 78 750 82 758 96C774 96 786 106 786 118C786 130 774 138 758 138H662C649 138 640 130 640 120Z" fill="#FFF7E0" fill-opacity="0.16"/>
+  <!-- Distant rolling ridge -->
+  <path d="M0 375C165 322 320 330 490 368C660 406 835 304 1020 326C1105 336 1160 356 1200 372V675H0V375Z" fill="url(#hillFar)"/>
+  <!-- Mid terraced agricultural hills -->
+  <path d="M0 448C210 382 410 412 630 456C825 495 1015 390 1200 422V675H0V448Z" fill="url(#hillMid)"/>
+  <!-- Sunlit golden crop terrace -->
+  <path d="M510 486C725 426 955 436 1200 472V675H360L510 486Z" fill="url(#goldenPatch)"/>
+  <!-- Foreground curved farmland rows -->
+  <path d="M0 516C240 462 495 504 755 554C935 588 1085 556 1200 528V675H0V516Z" fill="url(#hillNear)"/>
+  <!-- Crisp furrow contour lines -->
+  <path d="M0 554C255 508 510 546 765 592C945 624 1095 594 1200 572" stroke="#B5D957" stroke-opacity="0.34" stroke-width="3"/>
+  <path d="M0 594C275 552 535 590 795 634C965 660 1105 636 1200 618" stroke="#E6F0DF" stroke-opacity="0.22" stroke-width="2.5"/>
+  <path d="M0 636C295 600 560 632 820 668" stroke="#B5D957" stroke-opacity="0.2" stroke-width="2"/>
+  <path d="M590 472C795 434 995 446 1200 480" stroke="#FFD166" stroke-opacity="0.26" stroke-width="2"/>
+  <!-- Stylized crop silhouettes bottom right -->
+  <g stroke="#B5D957" stroke-width="3" stroke-linecap="round" opacity="0.62">
+    <path d="M1040 675C1036 620 1044 570 1062 528"/>
+    <path d="M1062 528C1050 548 1042 566 1039 584"/>
+    <path d="M1088 675C1084 612 1096 558 1118 510"/>
+    <path d="M1132 675C1130 626 1142 580 1160 544"/>
+  </g>
+</svg>
