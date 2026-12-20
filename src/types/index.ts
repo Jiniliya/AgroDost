@@ -430,3 +430,59 @@ export interface ColdStorageFacility {
   phone: string;
   fssaiApmcLicensed: boolean;
 }
+
+// ============================================
+// AGRODOST: FARM LABOUR CONNECT TYPES
+// ============================================
+
+// Possible status values for a labour job.
+export type LabourJobStatus = 'open' | 'filled' | 'closed';
+
+// Possible status values for a worker's application.
+export type LabourApplicationStatus = 'pending' | 'accepted' | 'rejected';
+
+// Information about a labour job posted by a farmer.
+export interface LabourJob {
+  id: string;
+  farmer_id: string;
+  work_type: string;
+  location: string;
+  workers_required: number;
+  wage_per_day: number;
+  work_date: string;
+  duration: string | null;
+  details: string | null;
+  status: LabourJobStatus;
+  created_at: string;
+}
+
+// Information about a worker applying for a job.
+export interface LabourApplication {
+  id: string;
+  job_id: string;
+  worker_id: string;
+  application_status: LabourApplicationStatus;
+  applied_at: string;
+}
+
+
+// ============================================
+// AGRODOST: CROP WASTE EXCHANGE TYPES
+// ============================================
+
+// Possible status values for a crop waste listing.
+export type CropWasteStatus = 'available' | 'sold' | 'unavailable';
+
+// Information about agricultural waste listed by a farmer.
+export interface CropWasteListing {
+  id: string;
+  farmer_id: string;
+  waste_type: string;
+  quantity: number;
+  unit: string;
+  price: number;
+  location: string;
+  details: string | null;
+  status: CropWasteStatus;
+  created_at: string;
+}
