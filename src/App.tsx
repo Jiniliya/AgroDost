@@ -1,3 +1,4 @@
+
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -17,7 +18,7 @@ import { OfflineStatusIndicator } from './components/common/OfflineStatusIndicat
 import { findLanguage } from './data/languagesData';
 import { Globe } from 'lucide-react';
 
-// Modules
+// Existing Modules
 import { MyFarmView } from './components/modules/MyFarmView';
 import { AiChatbotView } from './components/modules/AiChatbotView';
 import { SoilAndCropsView } from './components/modules/SoilAndCropsView';
@@ -37,8 +38,13 @@ import { OrganicFormulasView } from './components/modules/OrganicFormulasView';
 import { EquipmentRentalView } from './components/modules/EquipmentRentalView';
 import { ColdStorageView } from './components/modules/ColdStorageView';
 
+// New Community Modules
+import FarmLabourView from './components/modules/FarmLabourView';
+import CropWasteView from './components/modules/CropWasteView';
+
 const MainContent: React.FC = () => {
   const { activeTab, setActiveTab, isAuthenticated, language, t } = useApp();
+
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isLangModalOpen, setIsLangModalOpen] = useState(false);
 
@@ -53,45 +59,78 @@ const MainContent: React.FC = () => {
 
   const renderActiveModule = () => {
     switch (activeTab) {
+      case 'dashboard':
+        return <DashboardOverview />;
+
       case 'my-farm':
         return <MyFarmView />;
+
       case 'ai-chatbot':
         return <AiChatbotView />;
+
       case 'login-portal':
-        return <SimpleLoginPortal onBackToDashboard={() => setActiveTab('dashboard')} />;
+        return (
+          <SimpleLoginPortal
+            onBackToDashboard={() => setActiveTab('dashboard')}
+          />
+        );
+
       case 'soil-and-crops':
         return <SoilAndCropsView />;
+
       case 'leaf-scanner':
         return <LeafScannerView />;
+
       case 'crop-recommender':
         return <CropRecommenderView />;
+
       case 'fertilizer-calc':
         return <FertilizerCalcView />;
+
       case 'disease-diagnostic':
         return <DiseaseDiagnosticView />;
+
       case 'weather-advisory':
         return <WeatherAdvisoryView />;
+
       case 'mandi-prices':
         return <MandiPricesView />;
+
       case 'seed-calc':
         return <SeedCalcView />;
+
       case 'irrigation-calc':
         return <IrrigationCalcView />;
+
       case 'govt-schemes':
         return <GovtSchemesView />;
+
       case 'farm-ledger':
         return <FarmLedgerView />;
+
       case 'soil-health':
         return <SoilHealthCardView />;
+
       case 'crop-calendar':
         return <CropCalendarView />;
+
       case 'organic-formulas':
         return <OrganicFormulasView />;
+
       case 'equipment-rental':
         return <EquipmentRentalView />;
+
       case 'cold-storage':
         return <ColdStorageView />;
-      case 'dashboard':
+
+      // Farm Labour Connect
+      case 'farm-labour':
+        return <FarmLabourView />;
+
+      // Crop Waste Exchange
+      case 'crop-waste':
+        return <CropWasteView />;
+
       default:
         return <DashboardOverview />;
     }
@@ -99,27 +138,39 @@ const MainContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F7F8EF] text-[#202820] flex font-sans selection:bg-[#E6F0DF] selection:text-[#123D2A]">
-      {/* Deep Forest Green Left Sidebar (Desktop Sticky / Mobile Drawer) */}
-      <Sidebar isOpen={isMobileNavOpen} onClose={() => setIsMobileNavOpen(false)} />
 
-      {/* Right Workspace Column */}
+      {/* Left Sidebar */}
+      <Sidebar
+        isOpen={isMobileNavOpen}
+        onClose={() => setIsMobileNavOpen(false)}
+      />
+
+      {/* Main Workspace */}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
+
         <Navbar
           isMobileNavOpen={isMobileNavOpen}
-          onToggleMobileNav={() => setIsMobileNavOpen(!isMobileNavOpen)}
+          onToggleMobileNav={() =>
+            setIsMobileNavOpen(!isMobileNavOpen)
+          }
         />
 
         <main className="flex-1 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 lg:pb-10">
           {renderActiveModule()}
         </main>
 
-        {/* Minimal Footer */}
+        {/* Footer */}
         <footer className="bg-white border-t border-[#E5EAE2] py-5 mt-auto mb-16 lg:mb-0 text-xs text-[#778477]">
           <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+
             <div>
-              <strong className="text-[#123D2A] font-bold">{t.brandName || 'AgroDost'}</strong> —{' '}
+              <strong className="text-[#123D2A] font-bold">
+                {t.brandName || 'AgroDost'}
+              </strong>
+              {' — '}
               {t.tagline}
             </div>
+
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
@@ -128,7 +179,9 @@ const MainContent: React.FC = () => {
               >
                 My Farm
               </button>
+
               <span aria-hidden="true">·</span>
+
               <button
                 type="button"
                 onClick={() => setActiveTab('organic-formulas')}
@@ -136,7 +189,9 @@ const MainContent: React.FC = () => {
               >
                 Research Sources
               </button>
+
               <span aria-hidden="true">·</span>
+
               <button
                 type="button"
                 onClick={() => setIsLangModalOpen(true)}
@@ -150,19 +205,21 @@ const MainContent: React.FC = () => {
         </footer>
       </div>
 
-      {/* Mobile One-Thumb Bottom Navigation */}
+      {/* Mobile Navigation */}
       <MobileBottomNav
         isDrawerOpen={isMobileNavOpen}
-        onOpenDrawer={() => setIsMobileNavOpen(!isMobileNavOpen)}
+        onOpenDrawer={() =>
+          setIsMobileNavOpen(!isMobileNavOpen)
+        }
       />
 
-      {/* Floating Kisan AI Assistant */}
+      {/* Floating AI Assistant */}
       <FloatingChatWidget />
 
-      {/* Offline Status & Cached Vault */}
+      {/* Offline Status */}
       <OfflineStatusIndicator />
 
-      {/* Global Language Modal */}
+      {/* Language Modal */}
       <GlobalLanguageModal
         isOpen={isLangModalOpen}
         onClose={() => setIsLangModalOpen(false)}

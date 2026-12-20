@@ -40,7 +40,9 @@ export type NavTabId =
   | 'crop-calendar'
   | 'organic-formulas'
   | 'equipment-rental'
-  | 'cold-storage';
+  | 'cold-storage'
+  | 'farm-labour'
+  | 'crop-waste';
 
 export interface AppNotification {
   id: string;

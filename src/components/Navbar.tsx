@@ -48,6 +48,14 @@ const TAB_TITLES: Record<NavTabId, { title: string; group: string }> = {
   'cold-storage': { title: 'Cold Storage Network', group: 'Markets & Finance' },
   'govt-schemes': { title: 'Government Schemes', group: 'Support' },
   'login-portal': { title: 'Farmer Profile & Account', group: 'Support' },
+  'farm-labour': {
+  title: 'Farm Labour Connect',
+  group: 'Farmer Community & Resource Exchange',
+},
+'crop-waste': {
+  title: 'Crop Waste Exchange',
+  group: 'Farmer Community & Resource Exchange',
+},
 };
 
 export const Navbar: React.FC<NavbarProps> = ({ isMobileNavOpen, onToggleMobileNav }) => {

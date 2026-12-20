@@ -30,6 +30,8 @@ import {
   LogOut,
   X,
   Leaf,
+  Users,
+ Recycle,
 } from 'lucide-react';
 import { NavTabId, useApp } from '../context/AppContext';
 
@@ -108,6 +110,24 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           { id: 'login-portal', label: 'Farmer Account', icon: UserCircle, keywords: 'profile login switch user' },
         ],
       },
+      {
+         id: 'farmer-community',
+         title: 'Farmer Community & Resource Exchange',
+         items: [
+     {
+          id: 'farm-labour',
+      label: 'Farm Labour Connect',
+      icon: Users,
+      keywords: 'labour worker job wages hiring daily work',
+    },
+    {
+      id: 'crop-waste',
+      label: 'Crop Waste Exchange',
+      icon: Recycle,
+      keywords: 'crop residue straw waste byproduct compost sale reuse',
+    },
+  ],
+     },
     ],
     [t]
   );
